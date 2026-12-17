@@ -6,7 +6,7 @@ const hasClerkPublishableKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE
 export default hasClerkPublishableKey
   ? clerkMiddleware({
       ...(process.env.NODE_ENV === "production"
-        ? { authorizedParties: ["https://natatkins.com"] }
+        ? { authorizedParties: ["https://natatkins.com", "https://www.natatkins.com"] }
         : {}),
     })
   : function publicProxy() {

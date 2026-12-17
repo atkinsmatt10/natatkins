@@ -49,7 +49,7 @@ export default function RootLayout({
   }
 
   return (
-    <ClerkProvider localization={spaceClerkLocalization}>
+    <ClerkProvider signInUrl="/sign-in" localization={spaceClerkLocalization}>
       {document}
     </ClerkProvider>
   )
