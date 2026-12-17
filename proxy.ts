@@ -1,12 +1,17 @@
+import { clerkAvailable } from "@/lib/clerk-availability"
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-const hasClerkPublishableKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
-export default hasClerkPublishableKey
+export default clerkAvailable
   ? clerkMiddleware({
       ...(process.env.NODE_ENV === "production"
-        ? { authorizedParties: ["https://natatkins.com", "https://www.natatkins.com"] }
+        ? {
+            authorizedParties:
+              process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+                ? [`https://${process.env.VERCEL_URL}`]
+                : ["https://natatkins.com", "https://www.natatkins.com"],
+          }
         : {}),
     })
   : function publicProxy() {

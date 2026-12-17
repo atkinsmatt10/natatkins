@@ -1,3 +1,4 @@
+import { clerkAvailable } from "@/lib/clerk-availability"
 import "@/styles/globals.css"
 import { Inter, Orbitron } from "next/font/google"
 import { Analytics } from '@vercel/analytics/next'
@@ -7,7 +8,6 @@ import type React from "react" // Import React
 
 const inter = Inter({ subsets: ["latin"] })
 const orbitron = Orbitron({ subsets: ["latin"], variable: "--font-orbitron" })
-const hasClerkPublishableKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)
 
 // Custom space-themed text for Clerk components
 const spaceClerkLocalization = {
@@ -44,7 +44,7 @@ export default function RootLayout({
     </html>
   )
 
-  if (!hasClerkPublishableKey) {
+  if (!clerkAvailable) {
     return document
   }
 

@@ -1,7 +1,10 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
+import { clerkAvailable } from "@/lib/clerk-availability";
+
 export default async function ProtectedPage() {
+  if (!clerkAvailable) redirect("/sign-in");
   const { userId } = await auth();
   const user = await currentUser();
 

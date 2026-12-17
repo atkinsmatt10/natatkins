@@ -6,6 +6,14 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Only expose the readiness flag. Production Clerk keys reject vercel.app hosts.
+  env: {
+    NEXT_PUBLIC_CLERK_PREVIEW_BLOCKED: String(
+      process.env.VERCEL_ENV === "preview" &&
+      !(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith("pk_test_") &&
+        process.env.CLERK_SECRET_KEY?.startsWith("sk_test_"))
+    ),
+  },
   turbopack: {
     root: projectRoot,
   },

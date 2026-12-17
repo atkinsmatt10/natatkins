@@ -1,5 +1,6 @@
 "use client"
 
+import { clerkAvailable } from "@/lib/clerk-availability"
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { useUser, useAuth, SignUpButton, UserButton } from "@clerk/nextjs"
@@ -134,7 +135,6 @@ const spaceClerkAppearance = {
   logoImageUrl: '/icon-192',
 }
 
-const hasClerkPublishableKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)
 
 function MoonButtonVisual() {
   return (
@@ -539,7 +539,7 @@ export default function Hero() {
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full bg-black" />
       
       {/* Realistic Moon-styled Fan Club Button - Top Right */}
-      {hasClerkPublishableKey ? (
+      {clerkAvailable ? (
         <FanClubControl isMounted={isMounted} />
       ) : (
         isMounted && (
