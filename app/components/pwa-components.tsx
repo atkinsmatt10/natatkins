@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { broadcastsEnabled } from '@/lib/broadcasts'
 import { subscribeUser, unsubscribeUser, sendNotification } from '../actions'
 
 type SerializablePushSubscription = {
@@ -258,7 +259,7 @@ export function PushNotificationManager() {
         </div>
       )}
 
-      {subscription && (
+      {broadcastsEnabled && subscription && (
         <div className="space-y-2">
           <input
             type="text"

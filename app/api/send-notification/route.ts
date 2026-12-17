@@ -1,7 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendNotification } from '@/app/actions'
+import { broadcastsEnabled, broadcastsDisabledMessage } from '@/lib/broadcasts'
+
+function disabledResponse() {
+  return NextResponse.json(
+    { error: broadcastsDisabledMessage },
+    { status: 403, headers: { 'Cache-Control': 'no-store' } }
+  )
+}
 
 export async function POST(request: NextRequest) {
+  if (!broadcastsEnabled) return disabledResponse()
   try {
     const { message } = await request.json()
     
@@ -43,6 +52,7 @@ export async function POST(request: NextRequest) {
 
 // Add GET method to prevent build-time errors
 export async function GET() {
+  if (!broadcastsEnabled) return disabledResponse()
   return NextResponse.json({ 
     message: 'Push notification API endpoint',
     methods: ['POST'],

@@ -1,6 +1,7 @@
 'use server'
 
 import { Buffer } from 'node:buffer'
+import { broadcastsEnabled, broadcastsDisabledMessage } from '@/lib/broadcasts'
 import {
   buildPushHTTPRequest,
   type PushSubscription as PushForgeSubscription,
@@ -127,6 +128,10 @@ export async function unsubscribeUser(endpoint: string) {
 }
 
 export async function sendNotification(message: string) {
+  if (!broadcastsEnabled) {
+    return { success: false, error: broadcastsDisabledMessage }
+  }
+
   const vapid = getVapidConfig()
 
   if (!vapid) {
